@@ -13,3 +13,4 @@
 .solar-page .card-icon{color:color-mix(in srgb,var(--solar) 72%,var(--ink))}
 .solar-page .step-number{color:var(--solar)}
 .solar-page .solar-spine{margin-top:26px;margin-bottom:0}
+.solar-page .chip-call{border-color:color-mix(in srgb,var(--solar) 55%,var(--panel-edge))}
