@@ -1,4 +1,4 @@
-// GeekTek Ai Technologies - Phase 3.
+// GeekTek AI Technologies - Phase 3.
 // 1) Mobile navigation toggle. The nav is fully usable without
 //    JavaScript on wide screens (CSS shows it); on small screens this
 //    button opens it.

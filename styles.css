@@ -1,4 +1,4 @@
-/* GeekTek Ai Technologies - Phase 3 design pass.
+/* GeekTek AI Technologies - Phase 3 design pass.
    Design tokens are the single source of truth for color, type, spacing
    and motion. Register: brand kit black + volt lime, matte, flat color
    only, no gradients, no glow. Volt lime is reserved for actions
@@ -320,9 +320,10 @@ a:hover {
   display: flex;
   align-items: flex-start;
   gap: 0.9rem;
-  /* The hero eyebrow carries the company name; it renders as written
-     (GeekTek Ai Technologies), not uppercased into "AI". Section
-     eyebrows keep the uppercase treatment. */
+  /* The hero eyebrow carries the company name (GeekTek AI
+     Technologies) exactly as written; the uppercase transform
+     stays off so its casing survives. Section eyebrows keep
+     the uppercase treatment. */
   text-transform: none;
 }
 
