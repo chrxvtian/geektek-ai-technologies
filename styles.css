@@ -1,0 +1,1069 @@
+/* GeekTek Ai Technologies - Phase 3 design pass.
+   Design tokens are the single source of truth for color, type, spacing
+   and motion. Register: brand kit black + volt lime, matte, flat color
+   only, no gradients, no glow. Volt lime is reserved for actions
+   (primary buttons), focus, link hover and text selection.
+   Type discipline: tokens as specimens - a mono face carries every
+   label, index and numeral; the grotesque carries prose and display. */
+
+:root {
+  --bg: #0A0B0D;
+  --surface: #131518;
+  --surface-raised: #17191D;
+  --surface-deep: #0D0F12;
+  --ink: #F4F5F3;
+  --ink-soft: #D9DCD7;
+  --muted: #A3ACA8;
+  --accent: #D6FF3F;
+  --accent-ink: #0A0B0D;
+  --line: #2A2E33;
+  --line-bright: #3D434B;
+  --line-faint: #171A1F;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --wrap: 72rem;
+  --space-section: clamp(4.5rem, 12vw, 7.5rem);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 640ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3.05rem, 13vw, 6.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.h1-line {
+  display: block;
+}
+
+h2 {
+  font-size: clamp(2.05rem, 7.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 0;
+  color: var(--accent-ink);
+}
+
+/* Buttons: the only filled surfaces on the page. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.85rem 1.7rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-bright);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* Header: slim bar, sticky, one filled pill. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: border-color var(--dur-med) var(--ease);
+}
+
+.site-header.scrolled {
+  border-bottom-color: var(--line-bright);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 132px;
+}
+
+.nav-toggle {
+  margin-left: auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.nav-toggle:hover {
+  border-color: var(--line-bright);
+}
+
+.site-nav {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.site-nav.open {
+  display: flex;
+}
+
+.site-nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav ul a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-cta {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+/* Hero: one anchor per screen. Display type left, specimen artwork
+   right on wide screens; the artwork is a flat monochrome technical
+   drawing (assets/hero-art.svg) - matte, no accent color in it. */
+.hero {
+  padding-top: clamp(3.25rem, 10vw, 6rem);
+  padding-bottom: clamp(3rem, 9vw, 5.5rem);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath d='M52 0H0v52' fill='none' stroke='%23171A1F' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow-num {
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  margin-right: 0.9em;
+}
+
+.hero .eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  /* The hero eyebrow carries the company name; it renders as written
+     (GeekTek Ai Technologies), not uppercased into "AI". Section
+     eyebrows keep the uppercase treatment. */
+  text-transform: none;
+}
+
+.hero .eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  margin-top: 0.42em;
+  background: var(--line-bright);
+  flex: none;
+}
+
+.hero-line {
+  max-width: 36rem;
+  margin-top: 1.4rem;
+  font-size: clamp(1.12rem, 4.4vw, 1.38rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 1.1rem;
+}
+
+.microcopy {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 38rem;
+}
+
+.hero-art {
+  margin: 0;
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.hero-art img {
+  width: 100%;
+  aspect-ratio: 920 / 620;
+  object-fit: cover;
+}
+
+.hero-art figcaption {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Facts strip: a specimen row, divided, not boxed. */
+.facts {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+}
+
+.facts-grid p {
+  margin: 0;
+  padding: 0.45rem 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.facts-grid strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Standalone links (facts-strip phone, footer phone, Quiet Storm card,
+   About personal-site): a real 44px touch target. Inline-flex keeps the
+   link on its text line; the copy and colors do not change. */
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Sections */
+.section {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+  scroll-margin-top: 5rem;
+}
+
+.section-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-lede {
+  color: var(--muted);
+  max-width: 42rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.section-action {
+  margin: 2.5rem 0 0;
+}
+
+/* Steps: numbered specimens with a ruled top edge. */
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line-bright);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.step-number {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.step p {
+  color: var(--muted);
+}
+
+.step p:last-child {
+  margin-bottom: 0;
+}
+
+/* Cards: one anatomy for services and work - index + icon header row,
+   title, description, list. Designed, not listed. */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.section .card {
+  background: var(--surface);
+}
+
+.section-alt .card {
+  background: var(--bg);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.15rem;
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-top: 0.3rem;
+}
+
+.card-icon {
+  color: var(--ink-soft);
+  line-height: 0;
+}
+
+.card-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+}
+
+.card ul li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.card ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  background: var(--line-bright);
+}
+
+.card-note {
+  margin: 1.1rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.card-steps {
+  padding-left: 1.2rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Service detail disclosures: every service's full bullet list, steps
+   and honest-limits note stay on the page inside a native details
+   element. The closed card reads as a tight index entry (index, icon,
+   title, description, one summary row) instead of a full brochure
+   block; one tap opens the complete detail. No JavaScript is involved,
+   so no script failure can hide the content, and the summary row is a
+   44px target with the global focus ring. */
+.card-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.card-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.card-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.card-details summary:hover {
+  color: var(--ink);
+}
+
+.card-details summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.card-details[open] summary::after {
+  content: "-";
+}
+
+/* Gear: three specimen tiles, counted in mono by CSS. */
+.gear {
+  margin-top: 3rem;
+}
+
+.gear > h3 {
+  font-size: 1.55rem;
+}
+
+.gear p {
+  color: var(--muted);
+  max-width: 42rem;
+}
+
+.gear-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  counter-reset: gear;
+}
+
+.gear-list li {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  background: var(--bg);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.gear-list li::before {
+  counter-increment: gear;
+  content: "0" counter(gear);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.gear-list strong {
+  font-size: 1.08rem;
+}
+
+.gear-list span {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.about-grid p {
+  color: var(--muted);
+  max-width: 38rem;
+  font-size: 1.03rem;
+}
+
+.about-grid p strong {
+  color: var(--ink);
+}
+
+.about-subhead {
+  margin-bottom: 1.25rem;
+}
+
+.background-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.background-list li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.05rem 0 1.05rem 1.3rem;
+  border-left: 1px solid var(--line);
+  position: relative;
+}
+
+.background-list li::before {
+  content: "";
+  position: absolute;
+  left: -3.5px;
+  top: 1.5rem;
+  width: 6px;
+  height: 6px;
+  background: var(--line-bright);
+}
+
+.background-list li:first-child {
+  padding-top: 0.2rem;
+}
+
+.background-list li:first-child::before {
+  top: 0.65rem;
+}
+
+.background-list strong {
+  font-size: 1.05rem;
+}
+
+.background-list span {
+  color: var(--muted);
+}
+
+/* Contact: the phone number is the anchor, set as display type. */
+.contact-phone {
+  margin: 1rem 0 0.5rem;
+}
+
+.contact-phone a {
+  font-size: clamp(2.7rem, 11vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.contact-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 0.9rem;
+}
+
+.footer-name {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.site-footer p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.site-footer nav {
+  margin: 1.1rem 0;
+}
+
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-note {
+  font-size: 0.92rem;
+  max-width: 42rem;
+}
+
+/* Reveal motion: one ruled family. Elements start hidden only when
+   JavaScript is present (html.js); the .no-anim failsafe and the
+   reduced-motion block below both force everything visible. */
+html.js .hero-copy > *,
+html.js .hero-art,
+html.js .facts-grid > p,
+html.js .section .eyebrow,
+html.js .section h2,
+html.js .section-lede,
+html.js .step,
+html.js .card,
+html.js .gear,
+html.js .about-grid > *,
+html.js .contact .wrap > *,
+html.js .section-action {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  transition-delay: var(--rd, 0ms);
+}
+
+html.js .hero-copy > *.in,
+html.js .hero-art.in,
+html.js .facts-grid > p.in,
+html.js .section .eyebrow.in,
+html.js .section h2.in,
+html.js .section-lede.in,
+html.js .step.in,
+html.js .card.in,
+html.js .gear.in,
+html.js .about-grid > *.in,
+html.js .contact .wrap > *.in,
+html.js .section-action.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.no-anim .hero-copy > *,
+html.no-anim .hero-art,
+html.no-anim .facts-grid > p,
+html.no-anim .section .eyebrow,
+html.no-anim .section h2,
+html.no-anim .section-lede,
+html.no-anim .step,
+html.no-anim .card,
+html.no-anim .gear,
+html.no-anim .about-grid > *,
+html.no-anim .contact .wrap > *,
+html.no-anim .section-action {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Card hover lift: capable pointers only, neutral border, no accent. */
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    transition: border-color var(--dur-med) var(--ease),
+      transform var(--dur-med) var(--ease),
+      opacity var(--dur-slow) var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--line-bright);
+    transform: translateY(-3px);
+  }
+
+  html.js .card {
+    transition: opacity var(--dur-slow) var(--ease),
+      transform var(--dur-slow) var(--ease),
+      border-color var(--dur-med) var(--ease);
+    transition-delay: var(--rd, 0ms), var(--rd, 0ms), 0ms;
+  }
+
+  html.js .card.in {
+    transition: border-color var(--dur-med) var(--ease),
+      transform var(--dur-med) var(--ease),
+      opacity var(--dur-slow) var(--ease);
+    transition-delay: 0ms;
+  }
+
+  .site-nav ul a {
+    position: relative;
+  }
+
+  .site-nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    right: 0.25rem;
+    bottom: 0.45rem;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-med) var(--ease);
+  }
+
+  .site-nav ul a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Wider screens */
+@media (min-width: 45rem) {
+  .brand img {
+    width: 168px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+    padding-top: 0;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    gap: 1.4rem;
+  }
+
+  .site-nav ul a {
+    font-size: 0.95rem;
+  }
+
+  .nav-cta {
+    margin-top: 0;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .facts-grid p {
+    border-left: 1px solid var(--line);
+    padding-left: 1.1rem;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-solar {
+    grid-column: span 2;
+  }
+
+  .card-solar ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .card-solar .card-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-left: 1.2rem;
+  }
+
+  .gear-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.25rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 3.5rem;
+  }
+}
+
+@media (min-width: 70rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-solar {
+    grid-column: span 3;
+  }
+
+  .card-solar ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Reduced motion: no reveal hiding, no smooth scroll, no transitions
+   carrying anything. Content is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+
+  html.js .hero-copy > *,
+  html.js .hero-art,
+  html.js .facts-grid > p,
+  html.js .section .eyebrow,
+  html.js .section h2,
+  html.js .section-lede,
+  html.js .step,
+  html.js .card,
+  html.js .gear,
+  html.js .about-grid > *,
+  html.js .contact .wrap > *,
+  html.js .section-action {
+    opacity: 1;
+    transform: none;
+  }
+}
