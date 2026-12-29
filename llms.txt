@@ -1,5 +1,6 @@
 # GeekTek AI Technologies
 GeekTek AI Technologies is a tech handyman service in Riverside County, CA: IT services, cybersecurity, computer and laptop repair, home and office networking, smart home and AV help, phones and devices, small business IT, tech tutoring and seniors help, and solar.
+AI and automation: Christian designs and runs custom AI agent systems (his own multi-agent system, Curia, with AI chiefs and seats working from one shared record), builds business automations and AI tools through Small Business IT, and builds custom AI and business software, including GeekTekAI CRM and GeekDrive, his encrypted file vault in active development.
 Every job starts with a free 30-minute consult, then a written quote before any paid work starts. Remote by video or screen share; on-site visits in Riverside County, CA.
 Phone: (951) 384-9055
 Site: https://chrxvtian.github.io/geektek-ai-technologies/
