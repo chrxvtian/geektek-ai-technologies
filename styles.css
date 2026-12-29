@@ -210,3 +210,25 @@ html[data-motion="reduced"] .js .reveal,html[data-motion="reduced"] .reveal{opac
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Lead form (prepared change, site readiness pass Dec 29, 2026):
+   written contact path beside the call CTA, in the site's tokens. */
+.form-lede{font-size:1.1rem;font-weight:600;margin:28px 0 0}
+.lead-form{background:var(--panel);border:1px solid var(--panel-edge);border-radius:var(--radius);padding:22px;margin:16px 0 0;text-align:left}
+.form-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:700px){
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-field-wide{grid-column:1 / -1}
+}
+.form-field label{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;background:var(--ground-2);color:var(--ink);
+  border:1px solid var(--panel-edge);border-radius:10px;
+  padding:12px 14px;font:inherit;font-size:1rem;
+}
+.form-field textarea{resize:vertical;min-height:120px}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--volt);outline:none}
+.lead-form .btn{margin-top:18px;width:100%}
+@media (min-width:700px){.lead-form .btn{width:auto}}
+.lead-form .microcopy{margin:12px 0 0}
+.form-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
