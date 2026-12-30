@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" fill="none">
+  <!-- GeekTek prism mono - Cut, one ink, for print, stamps, engraving. No fills: outline cut prism, outline internal wedge, fan in three. The flat top is the silhouette test: it reads with no color at all. -->
+  <path d="M27.68 26.00 L44.32 26.00 L63.04 62.00 L8.96 62.00 Z" stroke="#14181F" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M2.00 35.00 L23.00 35.00" stroke="#14181F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23.00 35.00 L49.52 36.00 L56.80 50.00 Z" stroke="#14181F" stroke-width="1.8" fill="none"/>
+  <path d="M49.52 36.00 L94.00 28.00 L94.00 70.00 L56.80 50.00" stroke="#14181F" stroke-width="1.8" fill="none"/>
+  <path d="M51.95 40.67 L94.00 42.00 M54.37 45.33 L94.00 56.00" stroke="#14181F" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <!-- GeekTek prism app icon - Cut. The mark centered on the void, rounded square; the cut body's content (y 26..70) is centered in the tile. Spectrum stays inside the icon, never on its edge. -->
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#07080C" stroke="rgba(235,240,255,0.14)"/>
+  <g transform="translate(8 8) scale(0.8333)"><defs>
+    <linearGradient id="cut-icon-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(235,240,255,0.16)"/>
+      <stop offset="1" stop-color="rgba(235,240,255,0.03)"/>
+    </linearGradient>
+    <linearGradient id="cut-icon-core" gradientUnits="userSpaceOnUse"
+      x1="23.0" y1="0" x2="40.0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cut-icon-in"><path d="M27.68 26.00 L44.32 26.00 L63.04 62.00 L8.96 62.00 Z"/></clipPath>
+    <clipPath id="cut-icon-out"><path d="M30.80 0.00 L96 0 L96 72 L68.24 72.00 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#cut-icon-out)"><path d="M49.52 36.00 L50.73 38.33 L94.00 35.00 L94.00 28.00 Z" fill="#FF5A5A"/><path d="M50.73 38.33 L51.95 40.67 L94.00 42.00 L94.00 35.00 Z" fill="#FF9E4F"/><path d="M51.95 40.67 L53.16 43.00 L94.00 49.00 L94.00 42.00 Z" fill="#FFD84F"/><path d="M53.16 43.00 L54.37 45.33 L94.00 56.00 L94.00 49.00 Z" fill="#52E0A4"/><path d="M54.37 45.33 L55.59 47.67 L94.00 63.00 L94.00 56.00 Z" fill="#3E9BFF"/><path d="M55.59 47.67 L56.80 50.00 L94.00 70.00 L94.00 63.00 Z" fill="#8A5CFF"/></g>
+  <path d="M27.68 26.00 L44.32 26.00 L63.04 62.00 L8.96 62.00 Z" fill="url(#cut-icon-glass)"/>
+  <g clip-path="url(#cut-icon-in)"><path d="M23.00 35.00 L49.52 36.00 L50.73 38.33 Z" fill="#FF5A5A"/><path d="M23.00 35.00 L50.73 38.33 L51.95 40.67 Z" fill="#FF9E4F"/><path d="M23.00 35.00 L51.95 40.67 L53.16 43.00 Z" fill="#FFD84F"/><path d="M23.00 35.00 L53.16 43.00 L54.37 45.33 Z" fill="#52E0A4"/><path d="M23.00 35.00 L54.37 45.33 L55.59 47.67 Z" fill="#3E9BFF"/><path d="M23.00 35.00 L55.59 47.67 L56.80 50.00 Z" fill="#8A5CFF"/><path d="M23.00 35.00 L49.52 36.00 L56.80 50.00 Z" fill="url(#cut-icon-core)"/></g>
+  <path d="M27.68 26.00 L44.32 26.00 L63.04 62.00 L8.96 62.00 Z" stroke="#F2F4FA" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <path d="M2.00 35.00 L23.00 35.00" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="23.00" cy="35.00" r="1.9" fill="#FFFFFF"/></g>
+</svg>
